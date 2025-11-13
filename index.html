@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación Julián & Alejandra</title>
+<style>
+  body {
+    margin: 0;
+    background-color: #f8f6f2;
+    font-family: "Cormorant Garamond", serif;
+    text-align: center;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 700px;
+    margin: auto;
+    position: relative;
+  }
+
+  .page img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Enlaces transparentes sobre las imágenes */
+  .ubicacion, .contacto {
+    position: absolute;
+    display: block;
+    width: 30%;
+    height: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    z-index: 10;
+    background: transparent;
+  }
+
+  /* Contenedor del botón */
+  .botones {
+    position: fixed;
+    bottom: 15px;
+    left: 20px; /* Alineado hacia la izquierda */
+    transform: none;
+    z-index: 20;
+  }
+
+  /* Botón compacto y con salto de línea */
+  .boton-cancion {
+    background-color: #b89b5c;
+    color: white;
+    border: none;
+    border-radius: 18px;
+    padding: 6px 10px;
+    font-size: 13px;
+    line-height: 1.1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    width: auto;
+    white-space: normal;   /* Permite el salto de línea */
+    display: inline-block;
+    text-align: center;
+    word-break: keep-all;
+  }
+
+  .boton-cancion:hover {
+    background-color: #9c824b;
+  }
+
+  audio { display: none; }
+</style>
+</head>
+<body>
+
+  <!-- Primera página -->
+  <div class="page" id="page1">
+    <img id="img1" src="1.png" alt="Invitación Página 1">
+    <a id="linkCeremonia" class="ubicacion" href="https://maps.app.goo.gl/1KdUnqKVV7VLvG449" target="_blank"></a>
+  </div>
+
+  <!-- Segunda página -->
+  <div class="page" id="page2">
+    <img id="img2" src="2.png" alt="Invitación Página 2">
+    
+    <!-- enlace a la ubicación de la recepción -->
+    <a id="linkRecepcion" class="ubicacion" href="https://maps.app.goo.gl/A6nUwMrscEPeunih9" target="_blank"></a>
+    
+    <!-- enlace a confirmar asistencia por WhatsApp -->
+    <a id="linkContacto" class="contacto" href="https://wa.me/573188290887?text=Hola!%20Confirmo%20mi%20asistencia%20a%20la%20boda%20de%20Julian%20y%20Alejandra💍" target="_blank"></a>
+  </div>
+
+  <!-- Botón fijo -->
+  <div class="botones">
+    <button class="boton-cancion" onclick="toggleMusic()">🎵 Nuestra<br>Canción</button>
+  </div>
+
+  <audio id="music" src="cancion.mp3" preload="auto"></audio>
+
+  <script>
+    const music = document.getElementById('music');
+    let playing = false;
+
+    function toggleMusic() {
+      if (!playing) {
+        music.play().catch(()=>{});
+        playing = true;
+      } else {
+        music.pause();
+        playing = false;
+      }
+    }
+
+    // Ajusta posiciones de los enlaces según la altura de las imágenes
+    window.addEventListener('load', ()=> {
+      const img1 = document.getElementById('img1');
+      const img2 = document.getElementById('img2');
+      const link1 = document.getElementById('linkCeremonia');
+      const link2 = document.getElementById('linkRecepcion');
+      const link3 = document.getElementById('linkContacto');
+
+      // Coordenadas relativas (porcentaje desde el top)
+      const top1 = 0.90; // link de ceremonia (página 1)
+      const top2 = 0.28; // link de recepción (página 2)
+      const top3 = 0.80; // link de confirmar asistencia (página 2)
+
+      function updateLinks() {
+        link1.style.top = (img1.clientHeight * top1) + 'px';
+        link2.style.top = (img2.clientHeight * top2) + 'px';
+        link3.style.top = (img2.clientHeight * top3) + 'px';
+      }
+
+      updateLinks();
+      window.addEventListener('resize', updateLinks);
+    });
+  </script>
+</body>
+</html>
